@@ -33,17 +33,7 @@ CREATE TABLE `author`
     `status`         tinyint(4) DEFAULT '0' COMMENT '0：正常，1：封禁',
     `create_time`    datetime    DEFAULT NULL COMMENT '创建时间',
     PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COMMENT='作者表';
-
--- ----------------------------
--- Records of author
--- ----------------------------
-INSERT INTO `author`
-VALUES ('1', null, 'reerer', 'abc', '13560487656', '23484388', '23484388@qq.com', '0', '0', null);
-INSERT INTO `author`
-VALUES ('2', '1255060328322027520', 'rwrr445554', '梦入神机', '13560421324', '1179705413', 'reerer@qq.com', '0', '0',
-        '2020-05-13 14:01:31');
-
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='作者表';
 -- ----------------------------
 -- Table structure for author_code
 -- ----------------------------
@@ -58,17 +48,7 @@ CREATE TABLE `author_code`
     `create_user_id` bigint(20) DEFAULT NULL COMMENT '创建人ID',
     PRIMARY KEY (`id`),
     UNIQUE KEY `key_code` (`invite_code`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COMMENT='作家邀请码表';
-
--- ----------------------------
--- Records of author_code
--- ----------------------------
-INSERT INTO `author_code`
-VALUES ('3', 'reerer', '2020-05-27 22:43:45', '1', '2020-05-13 11:40:56', '1');
-INSERT INTO `author_code`
-VALUES ('4', '123456', '2020-05-28 00:00:00', '0', '2020-05-13 14:09:55', '1');
-INSERT INTO `author_code`
-VALUES ('5', 'ww34343', '2020-05-21 00:00:00', '0', '2020-05-13 14:18:58', '1');
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='作家邀请码表';
 
 -- ----------------------------
 -- Table structure for book
@@ -105,12 +85,7 @@ CREATE TABLE `book`
     UNIQUE KEY `key_uq_bookName_authorName` (`book_name`,`author_name`) USING BTREE,
     KEY                      `key_lastIndexUpdateTime` (`last_index_update_time`) USING BTREE,
     KEY                      `key_createTime` (`create_time`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=1262260513468559361 DEFAULT CHARSET=utf8mb4 COMMENT='小说表';
-
--- ----------------------------
--- Records of book
--- ----------------------------
-
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='小说表';
 -- ----------------------------
 -- Table structure for book_author
 -- ----------------------------
@@ -130,7 +105,7 @@ CREATE TABLE `book_author`
     `update_time`    datetime    DEFAULT NULL COMMENT '更新时间',
     `update_user_id` bigint(20) DEFAULT NULL COMMENT '更新人ID',
     PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=1254957873655066625 DEFAULT CHARSET=utf8mb4 COMMENT='作者表';
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='作者表';
 
 -- ----------------------------
 -- Records of book_author
@@ -186,16 +161,7 @@ CREATE TABLE `book_comment`
     `create_user_id`  bigint(20) DEFAULT NULL COMMENT '评价人',
     PRIMARY KEY (`id`),
     UNIQUE KEY `key_uq_bookid_userid` (`book_id`,`create_user_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COMMENT='小说评论表';
-
--- ----------------------------
--- Records of book_comment
--- ----------------------------
-INSERT INTO `book_comment`
-VALUES ('11', '1254678892443795456', '好书呀，值得一看', '0', '0', '2020-04-28 17:04:56', '1255060328322027520');
-INSERT INTO `book_comment`
-VALUES ('12', '1254954626689150976', 'ffgfgfffffffffff', '0', '0', '2020-04-30 08:35:53', '1255060328322027520');
-
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='小说评论表';
 -- ----------------------------
 -- Table structure for book_comment_reply
 -- ----------------------------
@@ -212,10 +178,6 @@ CREATE TABLE `book_comment_reply`
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='小说评论回复表';
 
 -- ----------------------------
--- Records of book_comment_reply
--- ----------------------------
-
--- ----------------------------
 -- Table structure for book_content
 -- ----------------------------
 DROP TABLE IF EXISTS `book_content`;
@@ -226,12 +188,7 @@ CREATE TABLE `book_content`
     `content`  mediumtext COMMENT '小说章节内容',
     PRIMARY KEY (`id`),
     UNIQUE KEY `key_uq_indexId` (`index_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=3347665 DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
-
--- ----------------------------
--- Records of book_content
--- ----------------------------
-
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
 -- ----------------------------
 -- Table structure for book_index
 -- ----------------------------
@@ -250,11 +207,7 @@ CREATE TABLE `book_index`
     UNIQUE KEY `key_uq_bookId_indexNum` (`book_id`,`index_num`) USING BTREE,
     KEY           `key_bookId` (`book_id`) USING BTREE,
     KEY           `key_indexNum` (`index_num`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=1262260612777095169 DEFAULT CHARSET=utf8mb4 COMMENT='小说目录表';
-
--- ----------------------------
--- Records of book_index
--- ----------------------------
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='小说目录表';
 
 -- ----------------------------
 -- Table structure for book_screen_bullet
@@ -268,11 +221,7 @@ CREATE TABLE `book_screen_bullet`
     `create_time`   datetime     NOT NULL COMMENT '创建时间',
     PRIMARY KEY (`id`),
     KEY             `key_contentId` (`content_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=79 DEFAULT CHARSET=utf8mb4 COMMENT='小说弹幕表';
-
--- ----------------------------
--- Records of book_screen_bullet
--- ----------------------------
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='小说弹幕表';
 
 -- ----------------------------
 -- Table structure for book_setting
@@ -289,75 +238,7 @@ CREATE TABLE `book_setting`
     `update_time`    datetime DEFAULT NULL COMMENT '更新时间',
     `update_user_id` bigint(20) DEFAULT NULL COMMENT '更新人ID',
     PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=64 DEFAULT CHARSET=utf8mb4 COMMENT='首页小说设置表';
-
--- ----------------------------
--- Records of book_setting
--- ----------------------------
-INSERT INTO `book_setting`
-VALUES ('32', '1254674114481422336', '1', '0', '2020-04-27 15:45:58', null, '2020-04-27 15:46:03', null);
-INSERT INTO `book_setting`
-VALUES ('33', '1254674171310047232', '2', '0', '2020-04-27 15:46:21', null, '2020-04-27 15:46:24', null);
-INSERT INTO `book_setting`
-VALUES ('34', '1254674255883993088', '3', '0', '2020-04-27 15:47:06', null, '2020-04-27 15:47:09', null);
-INSERT INTO `book_setting`
-VALUES ('35', '1254674396451897344', '4', '0', '2020-04-27 15:47:24', null, '2020-04-27 15:47:27', null);
-INSERT INTO `book_setting`
-VALUES ('36', '1254674613117059072', '1', '1', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('37', '1254680030366859264', '2', '1', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('38', '1254677251162308608', '3', '1', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('39', '1254677745226153984', '4', '1', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('40', '1254677887534694400', '5', '1', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('41', '1254675594315759616', '1', '2', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('42', '1254675739140882432', '2', '2', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('43', '1254675826696978432', '3', '2', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('44', '1254676309448785920', '4', '2', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('45', '1254676443012202496', '5', '2', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('46', '1254676564366000128', '6', '2', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('47', '1254676970567565312', '1', '3', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('48', '1254677251162308608', '2', '3', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('49', '1254677745226153984', '3', '3', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('50', '1254677887534694400', '4', '3', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('51', '1254675826696978432', '5', '3', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('52', '1254676970567565312', '6', '3', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('53', '1254681827219275776', '1', '4', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('54', '1254681178427555840', '2', '4', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('55', '1254681827219275776', '3', '4', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('56', '1254681753466634240', '4', '4', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('57', '1254682148440047616', '5', '4', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('58', '1254682422076440576', '6', '4', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('59', '1254674794009001984', '6', '1', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('60', '1254678892443795456', '7', '1', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('61', '1254681753466634240', '8', '1', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('62', '1254681071191785472', '9', '1', null, null, null, null);
-INSERT INTO `book_setting`
-VALUES ('63', '1254677745226153984', '10', '1', null, null, null, null);
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='首页小说设置表';
 
 -- ----------------------------
 -- Table structure for crawl_batch_task
@@ -376,10 +257,6 @@ CREATE TABLE `crawl_batch_task`
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='批量抓取任务表';
 
 -- ----------------------------
--- Records of crawl_batch_task
--- ----------------------------
-
--- ----------------------------
 -- Table structure for crawl_single_task
 -- ----------------------------
 DROP TABLE IF EXISTS `crawl_single_task`;
@@ -393,10 +270,6 @@ CREATE TABLE `crawl_single_task`
     `create_time`    datetime     DEFAULT NULL COMMENT '创建时间',
     PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='抓取单本小说任务表';
-
--- ----------------------------
--- Records of crawl_single_task
--- ----------------------------
 
 -- ----------------------------
 -- Table structure for crawl_source
@@ -417,19 +290,19 @@ CREATE TABLE `crawl_source`
 -- Records of crawl_source
 -- ----------------------------
 INSERT INTO `crawl_source`
-VALUES ('2', '百书斋',
+VALUES ('1', '百书斋',
         '{\r\n	\"bookListUrl\": \"https://m.baishuzhai.com/blhb/{catId}/{page}.html\",\r\n	\"catIdRule\": {\r\n		\"catId1\": \"1\",\r\n		\"catId2\": \"2\",\r\n		\"catId3\": \"3\",\r\n		\"catId4\": \"4\",\r\n		\"catId5\": \"5\",\r\n		\"catId6\": \"6\",\r\n		\"catId7\": \"7\"\r\n	},\r\n	\"bookIdPatten\": \"href=\\\"/ibook/(\\\\d+/\\\\d+)/\\\"\",\r\n	\"pagePatten\": \"value=\\\"(\\\\d+)/\\\\d+\\\"\",\r\n	\"totalPagePatten\": \"value=\\\"\\\\d+/(\\\\d+)\\\"\",\r\n	\"bookDetailUrl\": \"https://m.baishuzhai.com/ibook/{bookId}/\",\r\n	\"bookNamePatten\": \"<span class=\\\"title\\\">([^/]+)</span>\",\r\n	\"authorNamePatten\": \">作者：([^/]+)<\",\r\n	\"picUrlPatten\": \"<img src=\\\"([^>]+)\\\"\\\\s+onerror=\\\"this.src=\",\r\n	\"statusPatten\": \"状态：([^/]+)</li>\",\r\n	\"bookStatusRule\": {\r\n		\"连载\": 0,\r\n		\"完成\": 1\r\n	},\r\n	\"scorePatten\": \"<em>([^<]+)</em>\",\r\n	\"descStart\": \"<p class=\\\"review\\\">\",\r\n	\"descEnd\": \"</p>\",\r\n	\"upadateTimePatten\": \"更新：(\\\\d+-\\\\d+-\\\\d+)</li>\",\r\n	\"upadateTimeFormatPatten\": \"yy-MM-dd\",\r\n	\"bookIndexUrl\": \"https://m.baishuzhai.com/ibook/{bookId}/all.html\",\r\n	\"indexIdPatten\": \"<a\\\\s+style=\\\"\\\"\\\\s+href=\\\"/ibook/\\\\d+/\\\\d+/(\\\\d+)\\\\.html\\\">[^/]+</a>\",\r\n	\"indexNamePatten\": \"<a\\\\s+style=\\\"\\\"\\\\s+href=\\\"/ibook/\\\\d+/\\\\d+/\\\\d+\\\\.html\\\">([^/]+)</a>\",\r\n	\"bookContentUrl\": \"https://baishuzhai.com/ibook/{bookId}/{indexId}.html\",\r\n	\"contentStart\": \"id=\\\"content\\\">\",\r\n	\"contentEnd\": \"<script>\"\r\n}',
         '0', '2020-05-01 14:22:50', '2020-05-01 14:22:50');
 INSERT INTO `crawl_source`
-VALUES ('3', '书包网',
+VALUES ('2', '书包网',
         '{\r\n	\"bookListUrl\": \"https://www.bookbao8.com/booklist-p_{page}-c_{catId}-t_0-o_0.html\",\r\n	\"catIdRule\": {\r\n		\"catId1\": \"5\",\r\n		\"catId2\": \"4\",\r\n		\"catId3\": \"8\",\r\n		\"catId4\": \"9\",\r\n		\"catId5\": \"3\",\r\n		\"catId6\": \"7\"\r\n	},\r\n	\"bookIdPatten\": \"href=\\\"/book/(\\\\d+/\\\\d+/id_[^.]+).html\\\"\",\r\n	\"pagePatten\": \"<span\\\\s+class=\\\"current\\\">([^<]+)</span>\",\r\n	\"totalPagePatten\": \"/共(\\\\d+)页\",\r\n	\"bookDetailUrl\": \"https://www.bookbao8.com/book/{bookId}.html\",\r\n	\"bookNamePatten\": \"<div\\\\s+id=\\\"info\\\">\\\\s*<h1>([^<]+)</h1>\",\r\n	\"authorNamePatten\": \"<p>作者：<a\\\\s+href=\\\"/Search/[^\\\"]+\\\"\\\\s+target=\\\"_blank\\\">([^<]+)</a></p>\",\r\n	\"picUrlPatten\": \"<div\\\\s+id=\\\"fmimg\\\">\\\\s*<img\\\\s+alt=\\\"[^\\\"]+\\\"\\\\s+src=\\\"([^\\\"]+)\\\"\",\r\n	\"statusPatten\": \"<p>状态：([^<]+)</p>\",\r\n	\"bookStatusRule\": {\r\n		\"连载中\": 0,\r\n		\"已完结\": 1\r\n	},\r\n	\"visitCountPatten\": \"<em\\\\s+id=\\\"hits\\\">(\\\\d+)</em>\",\r\n	\"descStart\": \"<div class=\\\"infocontent\\\">\",\r\n	\"descEnd\": \"</div>\",\r\n	\"upadateTimePatten\": \"<p>更新时间：(\\\\d+-\\\\d+-\\\\d+\\\\s\\\\d+:\\\\d+:\\\\d+)</p>\",\r\n	\"upadateTimeFormatPatten\": \"yyyy-MM-dd HH:mm:ss\",\r\n	\"bookIndexUrl\": \"https://www.bookbao8.com/book/{bookId}.html\",\r\n	\"indexIdPatten\": \"<li>\\\\s*<a\\\\s+href=\\\"/views/\\\\d+/\\\\d+/id_[^_]+_(\\\\d+).html\\\"\\\\s+target=\\\"_blank\\\">\",\r\n	\"indexNamePatten\": \"<li>\\\\s*<a\\\\s+href=\\\"/views/\\\\d+/\\\\d+/id_[^_]+_\\\\d+.html\\\"\\\\s+target=\\\"_blank\\\">([^<]+)</a>\",\r\n	\"bookContentUrl\": \"https://www.bookbao8.com/views/{bookId}_{indexId}.html\",\r\n	\"contentStart\": \"<dd id=\\\"contents\\\">\",\r\n	\"contentEnd\": \"</dd>\"\r\n}',
         '0', '2020-05-04 17:42:22', '2020-05-04 17:42:22');
 INSERT INTO `crawl_source`
-VALUES ('4', '书趣阁',
+VALUES ('3', '书趣阁',
         '{\r\n	\"bookListUrl\": \"http://m.shuquge.com/sort/{catId}/0_{page}.html\",\r\n	\"catIdRule\": {\r\n		\"catId1\": \"1\",\r\n		\"catId2\": \"2\",\r\n		\"catId3\": \"3\",\r\n		\"catId4\": \"4\",\r\n		\"catId5\": \"7\",\r\n		\"catId6\": \"6\",\r\n		\"catId7\": \"8\"\r\n	},\r\n	\"bookIdPatten\": \"href=\\\"/s/(\\\\d+)\\\\.html\\\"\",\r\n	\"pagePatten\": \"第(\\\\d+)/\\\\d+页\",\r\n	\"totalPagePatten\": \"第\\\\d+/(\\\\d+)页\",\r\n	\"bookDetailUrl\": \"http://m.shuquge.com/s/{bookId}.html\",\r\n	\"bookNamePatten\": \"<a\\\\s+href=\\\"/s/\\\\d+\\\\.html\\\"><h2>([^/]+)</h2></a>\",\r\n	\"authorNamePatten\": \"<p>作者：([^/]+)</p>\",\r\n	\"picUrlPatten\": \"src=\\\"(http://www.shuquge.com/files/article/image/\\\\d+/\\\\d+/\\\\d+s\\\\.jpg)\\\"\",\r\n	\"statusPatten\": \"<p>状态：([^/]+)</p>\",\r\n	\"bookStatusRule\": {\r\n		\"连载中\": 0,\r\n		\"完本\": 1\r\n	},\r\n	\"descStart\": \"<div class=\\\"intro_info\\\">\",\r\n	\"descEnd\": \"最新章节推荐地址\",\r\n	\"bookIndexUrl\": \"http://www.shuquge.com/txt/{bookId}/index.html\",\r\n	\"bookIndexStart\": \"》正文\",\r\n	\"indexIdPatten\": \"<dd><a\\\\s+href=\\\"(\\\\d+)\\\\.html\\\">[^/]+</a></dd>\",\r\n	\"indexNamePatten\": \"<dd><a\\\\s+href=\\\"\\\\d+\\\\.html\\\">([^/]+)</a></dd>\",\r\n	\"bookContentUrl\": \"http://www.shuquge.com/txt/{bookId}/{indexId}.html\",\r\n	\"contentStart\": \"<div id=\\\"content\\\" class=\\\"showtxt\\\">\",\r\n	\"contentEnd\": \"http://www.shuquge.com\"\r\n}',
         '1', '2020-05-18 12:02:34', '2020-05-18 12:02:34');
 INSERT INTO `crawl_source` (`id`, `source_name`, `crawl_rule`, `source_status`, `create_time`, `update_time`)
-VALUES ('5', '笔趣阁',
+VALUES ('4', '笔趣阁',
         '{\"bookListUrl\":\"http://m.mcmssc.com/xclass/{catId}/{page}.html\",\"catIdRule\":{\"catId1\":\"1\",\"catId2\":\"2\",\"catId3\":\"3\",\"catId4\":\"4\",\"catId5\":\"5\",\"catId6\":\"6\",\"catId7\":\"7\"},\"bookIdPatten\":\"href=\\\"/(\\\\d+_\\\\d+)/\\\"\",\"pagePatten\":\"class=\\\"page_txt\\\"\\\\s+value=\\\"(\\\\d+)/\\\\d+\\\"\\\\s+size=\",\"totalPagePatten\":\"class=\\\"page_txt\\\"\\\\s+value=\\\"\\\\d+/(\\\\d+)\\\"\\\\s+size=\",\"bookDetailUrl\":\"http://m.mcmssc.com/{bookId}/\",\"bookNamePatten\":\"<span\\\\s+class=\\\"title\\\">([^/]+)</span>\",\"authorNamePatten\":\"<a\\\\s+href=\\\"/author/\\\\d+/\\\">([^/]+)</a>\",\"picUrlPatten\":\"<img\\\\s+src=\\\"([^>]+)\\\"\\\\s+onerror=\",\"picUrlPrefix\":\"http://m.mcmssc.com/\",\"statusPatten\":\">状态：([^/]+)<\",\"bookStatusRule\":{\"连载\":0,\"全本\":1},\"visitCountPatten\":\">点击：(\\\\d+)<\",\"descStart\":\"<p class=\\\"review\\\">\",\"descEnd\":\"</p>\",\"bookIndexUrl\":\"http://m.mcmssc.com/{bookId}/all.html\",\"indexIdPatten\":\"<a\\\\s+href=\\\"/\\\\d+_\\\\d+/(\\\\d+)\\\\.html\\\">[^/]+</a>\",\"indexNamePatten\":\"<a\\\\s+href=\\\"/\\\\d+_\\\\d+/\\\\d+\\\\.html\\\">([^/]+)</a>\",\"bookContentUrl\":\"http://www.mcmssc.com/{bookId}/{indexId}.html\",\"contentStart\":\"</p>\",\"contentEnd\":\"<div align=\\\"center\\\">\"}',
         '1', '2020-05-18 15:57:41', '2020-05-18 15:57:41');
 
@@ -449,13 +322,7 @@ CREATE TABLE `friend_link`
     `update_user_id` bigint(20) DEFAULT NULL COMMENT '更新者用户id',
     `update_time`    datetime DEFAULT NULL COMMENT '更新时间',
     PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
--- Records of friend_link
--- ----------------------------
-INSERT INTO `friend_link`
-VALUES ('5', '小说精品屋', 'https://novel.xxyopen.com', '11', '1', null, null, null, null);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
 -- Table structure for news
@@ -474,20 +341,7 @@ CREATE TABLE `news`
     `update_time`    datetime     DEFAULT NULL COMMENT '更新时间',
     `update_user_id` bigint(20) DEFAULT NULL COMMENT '更新人ID',
     PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COMMENT='新闻表';
-
--- ----------------------------
--- Records of news
--- ----------------------------
-INSERT INTO `news`
-VALUES ('1', '1', '行业', '未知', '阅文推“单本可选新合同”：授权分级、免费或付费自选',
-        '阅文推“单本可选新合同”：授权分级、免费或付费自选', '2020-04-27 15:42:21', null,
-        '2020-04-27 15:42:26', null);
-INSERT INTO `news`
-VALUES ('2', '3', '资讯', '全媒派公众号', 'AI小说悄然流行：人类特有的创作力，已经被AI复制？', 'AI小说悄然流行：人类特有的创作力，已经被AI复制？', '2020-04-28 15:44:07',
-        null, '2020-04-28 15:44:12',
-        null);
-
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='新闻表';
 -- ----------------------------
 -- Table structure for news_category
 -- ----------------------------
@@ -502,7 +356,7 @@ CREATE TABLE `news_category`
     `update_user_id` bigint(20) DEFAULT NULL,
     `update_time`    datetime DEFAULT NULL,
     PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COMMENT='新闻类别表';
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COMMENT='新闻类别表';
 
 -- ----------------------------
 -- Records of news_category
@@ -510,7 +364,7 @@ CREATE TABLE `news_category`
 INSERT INTO `news_category`
 VALUES ('1', '行业', '10', null, null, null, null);
 INSERT INTO `news_category`
-VALUES ('3', '资讯', '11', null, null, null, null);
+VALUES ('2', '资讯', '11', null, null, null, null);
 
 -- ----------------------------
 -- Table structure for order_pay
@@ -529,10 +383,6 @@ CREATE TABLE `order_pay`
     `update_time`  datetime    DEFAULT NULL COMMENT '更新时间',
     PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COMMENT='充值订单';
-
--- ----------------------------
--- Records of order_pay
--- ----------------------------
 
 -- ----------------------------
 -- Table structure for sys_data_perm
@@ -2486,62 +2336,7 @@ CREATE TABLE `user_read_history`
     `update_time`    datetime DEFAULT NULL,
     PRIMARY KEY (`id`),
     UNIQUE KEY `key_uq_userid_bookid` (`user_id`,`book_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=119 DEFAULT CHARSET=utf8mb4 COMMENT='用户阅读记录表';
-
--- ----------------------------
--- Records of user_read_history
--- ----------------------------
-INSERT INTO `user_read_history`
-VALUES ('49', '1255060328322027520', '1254944717113274368', '1254944717314600960', '2020-04-28 17:05:48',
-        '2020-04-28 17:05:48');
-INSERT INTO `user_read_history`
-VALUES ('52', '1255060328322027520', '1254944968184311808', '1254944969023172608', '2020-04-28 17:12:31',
-        '2020-04-28 17:12:31');
-INSERT INTO `user_read_history`
-VALUES ('53', '1255379610071322624', '1254682148440047616', '1254682148729454592', '2020-04-29 14:13:28',
-        '2020-04-29 14:13:28');
-INSERT INTO `user_read_history`
-VALUES ('54', '1255379610071322624', '1254676970567565312', '1254676970794057728', '2020-04-29 14:17:36',
-        '2020-04-29 14:17:36');
-INSERT INTO `user_read_history`
-VALUES ('60', '1255060328322027520', '1254677251162308608', '1254677251367829504', '2020-04-30 07:32:03',
-        '2020-04-30 07:32:03');
-INSERT INTO `user_read_history`
-VALUES ('61', '1255060328322027520', '1254677887534694400', '1254677887790546944', '2020-04-30 07:36:03',
-        '2020-04-30 07:36:03');
-INSERT INTO `user_read_history`
-VALUES ('64', '1255060328322027520', '1254678892443795456', '1254678893156827136', '2020-04-30 08:34:00',
-        '2020-04-30 08:34:00');
-INSERT INTO `user_read_history`
-VALUES ('65', '1255664783722586112', '1254674396451897344', '1254674396690972672', '2020-04-30 09:06:59',
-        '2020-04-30 09:06:59');
-INSERT INTO `user_read_history`
-VALUES ('66', '1255664783722586112', '1254945413401292800', '1254945551112876032', '2020-04-30 09:09:46',
-        '2020-04-30 09:09:46');
-INSERT INTO `user_read_history`
-VALUES ('68', '1255664783722586112', '1254681071191785472', '1254681071552495616', '2020-04-30 09:14:31',
-        '2020-04-30 09:14:31');
-INSERT INTO `user_read_history`
-VALUES ('75', '1255060328322027520', '1254677745226153984', '1254677746505416704', '2020-04-30 09:53:17',
-        '2020-04-30 09:53:17');
-INSERT INTO `user_read_history`
-VALUES ('90', '1255060328322027520', '1254681753466634240', '1254681754687176704', '2020-04-30 10:47:47',
-        '2020-04-30 10:47:47');
-INSERT INTO `user_read_history`
-VALUES ('91', '1255060328322027520', '1254943211274252288', '1254943211462995968', '2020-04-30 10:53:51',
-        '2020-04-30 10:53:51');
-INSERT INTO `user_read_history`
-VALUES ('104', '1255060328322027520', '1254675826696978432', '3263201', '2020-04-30 18:53:02', '2020-04-30 18:53:02');
-INSERT INTO `user_read_history`
-VALUES ('111', '1255060328322027520', '1254957626056912896', '3336649', '2020-04-30 19:11:57', '2020-04-30 19:11:57');
-INSERT INTO `user_read_history`
-VALUES ('113', '1255060328322027520', '1254676970567565312', '3264258', '2020-04-30 19:19:11', '2020-04-30 19:19:11');
-INSERT INTO `user_read_history`
-VALUES ('117', '1255060328322027520', '1254946661743603712', '1254946914001629184', '2020-04-30 19:37:09',
-        '2020-04-30 19:37:09');
-INSERT INTO `user_read_history`
-VALUES ('118', '1255060328322027520', '1254957312633352192', '3335449', '2020-04-30 19:37:36', '2020-04-30 19:37:36');
-
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='用户阅读记录表';
 
 
 DROP TABLE IF EXISTS `book_content0`;
@@ -2552,7 +2347,7 @@ CREATE TABLE `book_content0`
     `content`  mediumtext COMMENT '小说章节内容',
     PRIMARY KEY (`id`),
     UNIQUE KEY `key_uq_indexId` (`index_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=1155 DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
 
 -- ----------------------------
 -- Table structure for book_content1
@@ -2565,7 +2360,7 @@ CREATE TABLE `book_content1`
     `content`  mediumtext COMMENT '小说章节内容',
     PRIMARY KEY (`id`),
     UNIQUE KEY `key_uq_indexId` (`index_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=406 DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
 
 -- ----------------------------
 -- Table structure for book_content2
@@ -2578,7 +2373,7 @@ CREATE TABLE `book_content2`
     `content`  mediumtext COMMENT '小说章节内容',
     PRIMARY KEY (`id`),
     UNIQUE KEY `key_uq_indexId` (`index_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=1222 DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
 
 -- ----------------------------
 -- Table structure for book_content3
@@ -2591,7 +2386,7 @@ CREATE TABLE `book_content3`
     `content`  mediumtext COMMENT '小说章节内容',
     PRIMARY KEY (`id`),
     UNIQUE KEY `key_uq_indexId` (`index_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=410 DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
 
 -- ----------------------------
 -- Table structure for book_content4
@@ -2604,7 +2399,7 @@ CREATE TABLE `book_content4`
     `content`  mediumtext COMMENT '小说章节内容',
     PRIMARY KEY (`id`),
     UNIQUE KEY `key_uq_indexId` (`index_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=1188 DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
 
 -- ----------------------------
 -- Table structure for book_content5
@@ -2617,7 +2412,7 @@ CREATE TABLE `book_content5`
     `content`  mediumtext COMMENT '小说章节内容',
     PRIMARY KEY (`id`),
     UNIQUE KEY `key_uq_indexId` (`index_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=416 DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
 
 -- ----------------------------
 -- Table structure for book_content6
@@ -2630,7 +2425,7 @@ CREATE TABLE `book_content6`
     `content`  mediumtext COMMENT '小说章节内容',
     PRIMARY KEY (`id`),
     UNIQUE KEY `key_uq_indexId` (`index_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=1180 DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
 
 -- ----------------------------
 -- Table structure for book_content7
@@ -2643,7 +2438,7 @@ CREATE TABLE `book_content7`
     `content`  mediumtext COMMENT '小说章节内容',
     PRIMARY KEY (`id`),
     UNIQUE KEY `key_uq_indexId` (`index_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=404 DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
 
 -- ----------------------------
 -- Table structure for book_content8
@@ -2656,7 +2451,7 @@ CREATE TABLE `book_content8`
     `content`  mediumtext COMMENT '小说章节内容',
     PRIMARY KEY (`id`),
     UNIQUE KEY `key_uq_indexId` (`index_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=1134 DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
 
 -- ----------------------------
 -- Table structure for book_content9
@@ -2669,7 +2464,7 @@ CREATE TABLE `book_content9`
     `content`  mediumtext COMMENT '小说章节内容',
     PRIMARY KEY (`id`),
     UNIQUE KEY `key_uq_indexId` (`index_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=415 DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='小说内容表';
 
 
 DROP TABLE IF EXISTS `crawl_single_task`;
@@ -2686,22 +2481,7 @@ CREATE TABLE `crawl_single_task`
     `exc_count`      tinyint(2) DEFAULT '0' COMMENT '已经执行次数，最多执行5次',
     `create_time`    datetime     DEFAULT NULL COMMENT '创建时间',
     PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COMMENT='抓取单本小说任务表';
-
--- ----------------------------
--- Records of crawl_single_task
--- ----------------------------
-INSERT INTO `crawl_single_task`
-VALUES ('6', '2', '百书斋', '1', '1', '1', '1', '0', '5', '2020-06-15 14:36:07');
-INSERT INTO `crawl_single_task`
-VALUES ('7', '5', '笔趣阁', '108_108291', '1', '衍天志之不朽仙', '白衣少年丶', '1', '1', '2020-06-15 14:46:08');
-UPDATE `crawl_source`
-SET `source_name`   = '书趣阁',
-    `crawl_rule`    = '{\n	\"bookListUrl\": \"http://m.shuquge.com/sort/{catId}/0_{page}.html\",\n	\"catIdRule\": {\n		\"catId1\": \"1\",\n		\"catId2\": \"2\",\n		\"catId3\": \"3\",\n		\"catId4\": \"4\",\n		\"catId5\": \"7\",\n		\"catId6\": \"6\",\n		\"catId7\": \"8\"\n	},\n	\"bookIdPatten\": \"href=\\\"/s/(\\\\d+)\\\\.html\\\"\",\n	\"pagePatten\": \"第(\\\\d+)/\\\\d+页\",\n	\"totalPagePatten\": \"第\\\\d+/(\\\\d+)页\",\n	\"bookDetailUrl\": \"http://m.shuquge.com/s/{bookId}.html\",\n	\"bookNamePatten\": \"<a\\\\s+href=\\\"/s/\\\\d+\\\\.html\\\"><h2>([^/]+)</h2></a>\",\n	\"authorNamePatten\": \"<p>作者：([^/]+)</p>\",\n	\"picUrlPatten\": \"src=\\\"(http://www.shuquge.com/files/article/image/\\\\d+/\\\\d+/\\\\d+s\\\\.jpg)\\\"\",\n	\"statusPatten\": \"<p>状态：([^/]+)</p>\",\n	\"bookStatusRule\": {\n		\"连载中\": 0,\n		\"完本\": 1\n	},\n	\"descStart\": \"<div class=\\\"intro_info\\\">\",\n	\"descEnd\": \"最新章节推荐地址\",\n	\"bookIndexUrl\": \"http://www.shuquge.com/txt/{bookId}/index.html\",\n	\"bookIndexStart\": \"<dt>《\",\n	\"indexIdPatten\": \"<dd><a\\\\s+href=\\\"(\\\\d+)\\\\.html\\\">[^/]+</a></dd>\",\n	\"indexNamePatten\": \"<dd><a\\\\s+href=\\\"\\\\d+\\\\.html\\\">([^/]+)</a></dd>\",\n	\"bookContentUrl\": \"http://www.shuquge.com/txt/{bookId}/{indexId}.html\",\n	\"contentStart\": \"<div id=\\\"content\\\" class=\\\"showtxt\\\">\",\n	\"contentEnd\": \"http://www.shuquge.com\"\n}',
-    `source_status` = 1,
-    `create_time`   = '2020-05-18 12:02:34',
-    `update_time`   = '2020-05-18 12:02:34'
-WHERE `id` = 4;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COMMENT='抓取单本小说任务表';
 
 
 CREATE TABLE `author_income_detail`
@@ -2850,9 +2630,9 @@ CREATE TABLE `website_info`
 
 INSERT INTO website_info (id, name, domain, keyword, description, qq, logo, logo_dark, create_time, create_user_id,
                           update_time, update_user_id)
-VALUES (1, '小说精品屋', 'www.xxyopen.com', '小说精品屋,小说,小说CMS,原创文学系统,开源小说系统,免费小说建站程序',
-        '小说精品屋是一个多端（PC、WAP）阅读、功能完善的原创文学CMS系统，由前台门户系统、作家后台管理系统、平台后台管理系统、爬虫管理系统等多个子系统构成，支持会员充值、订阅模式、新闻发布和实时统计报表等功能，新书自动入库，老书自动更新。',
-        '1179705413', 'https://youdoc.gitee.io/resource/images/logo/logo.png',
+VALUES (1, '白玉书屋', 'book.rgcp.top', '小说精品屋,小说,小说CMS,原创文学系统,开源小说系统,免费小说建站程序',
+        '白玉书屋是一个多端（PC、WAP）阅读、功能完善的原创文学CMS系统，由前台门户系统、作家后台管理系统、平台后台管理系统、爬虫管理系统等多个子系统构成，支持会员充值、订阅模式、新闻发布和实时统计报表等功能，新书自动入库，老书自动更新。',
+        '', 'https://youdoc.gitee.io/resource/images/logo/logo.png',
         'https://youdoc.gitee.io/resource/images/logo/logo_white.png', null, null, null, null);
 
 INSERT INTO sys_menu (menu_id, parent_id, name, url, perms, type, icon, order_num, gmt_create, gmt_modified)
